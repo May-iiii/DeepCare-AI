@@ -1,0 +1,446 @@
+/* 健康档案容器样式 */
+.health-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+}
+
+/* 健康档案搜索区域样式 */
+.health-search {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.health-search input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.health-search input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.health-search button {
+    background: #1a73e8;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.health-search button:hover {
+    background: #0d62d9;
+    transform: translateY(-2px);
+}
+
+/* 健康档案表格样式 */
+.health-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.health-table thead {
+    background: #f8f9fa;
+}
+
+.health-table th {
+    padding: 16px 7px;
+    text-align: center;
+    font-weight: 600;
+    color: #1a73e8;
+    border-bottom: 2px solid #e8f0fe;
+    font-size: 16px;
+}
+
+.health-table td {
+    text-align: center;
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.health-table tbody tr {
+    transition: background 0.2s;
+}
+
+.health-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* 健康档案详情样式 */
+.health-detail {
+    display: grid;
+    gap: 15px;
+}
+
+.health-detail .detail-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.health-detail .detail-row:last-child {
+    border-bottom: none;
+}
+
+.health-detail .detail-row label {
+    font-weight: 600;
+    color: #333;
+    min-width: 100px;
+    margin-right: 15px;
+}
+
+.health-detail .detail-row span {
+    color: #666;
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .health-wrap {
+        padding: 20px;
+    }
+
+    .health-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .health-search input {
+        min-width: 100%;
+    }
+
+    .health-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .health-wrap {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .health-table th,
+    .health-table td {
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .health-detail .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .health-detail .detail-row label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+}
+
+/* 健康档案操作按钮 */
+.health-action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 健康档案查看按钮 */
+.view-health-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #1a73e8, #0d62d9);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.view-health-btn:hover {
+    background: linear-gradient(135deg, #0d62d9, #0b5cd5);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+}
+
+/* 健康档案编辑按钮 */
+.edit-health-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.edit-health-btn:hover {
+    background: linear-gradient(135deg, #45a049, #388e3c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* 健康档案删除按钮 */
+.delete-health-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(255, 107, 107, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.delete-health-btn:hover {
+    background: linear-gradient(135deg, #ff5252, #d32f2f);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+/* 健康档案确认删除对话框 */
+.delete-health-confirm-modal {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+
+.delete-health-confirm-content {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+.delete-health-confirm-header {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    text-align: center;
+}
+
+.delete-health-confirm-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.delete-health-confirm-body {
+    padding: 30px 20px;
+    text-align: center;
+    color: #555;
+}
+
+.delete-health-confirm-text {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.delete-health-name {
+    color: #ff6b6b;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.delete-health-confirm-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.confirm-health-cancel-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #6c757d;
+    background: transparent;
+    color: #6c757d;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.confirm-health-cancel-btn:hover {
+    background: #6c757d;
+    color: white;
+}
+
+.confirm-health-delete-btn {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.confirm-health-delete-btn:hover {
+    background: linear-gradient(135deg, #ff5252, #d32f2f);
+    transform: translateY(-1px);
+}
+
+/* 健康档案分页样式 */
+.health-pagination-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    gap: 15px;
+}
+
+.health-pagination-info {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.health-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.health-page-btn {
+    padding: 8px 16px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #007bff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    min-width: 60px;
+}
+
+.health-page-btn:hover:not(:disabled) {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.health-page-btn:disabled {
+    color: #007bff;
+    cursor: not-allowed;
+    background: #f8f9fa;
+}
+
+.health-page-numbers {
+    display: flex;
+    gap: 4px;
+}
+
+.health-page-number {
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #007bff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.health-page-number:hover {
+    background: #e9ecef;
+    border-color: #007bff;
+}
+
+.health-page-number.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.health-page-size-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 15px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+#healthPageSize {
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI家庭医生 - 智能健康咨询</title>
+    <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+<div class="container">
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">👨‍⚕️</div>
+            <div class="logo-text">
+                <h1>AI家庭医生</h1>
+                <p>24小时智能健康顾问</p>
+            </div>
+        </div>
+        <a href="main.html" class="back-btn">← 返回首页</a>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 侧边工具区 -->
+        <aside class="tools-section">
+            <!-- 药品查询工具 -->
+            <div class="tool-card">
+                <h3>🔍 药品查询</h3>
+                <input type="text" id="medicineSearch" placeholder="输入药品名称查询">
+                <button id="searchMedicineBtn">查询药品信息</button>
+            </div>
+
+            <!-- 症状自测工具 -->
+            <div class="tool-card">
+                <h3>📊 症状自测</h3>
+                <select id="symptomSelector">
+                    <option value="">选择主要症状</option>
+                    <option value="fever">发热</option>
+                    <option value="headache">头痛</option>
+                    <option value="cough">咳嗽</option>
+                    <option value="stomach">胃痛</option>
+                    <option value="dizziness">头晕</option>
+                </select>
+                <button id="symptomCheckBtn">开始症状分析</button>
+            </div>
+
+            <!-- 紧急提示 -->
+            <div class="tool-card emergency-card">
+                <h3>⚠️ 重要提示</h3>
+                <p style="font-size: 12px; color: #666; line-height: 1.5;">
+                    AI建议仅供参考，不能替代专业医疗诊断。<br>
+                    如有紧急情况，请立即就医或拨打急救电话。
+                </p>
+            </div>
+        </aside>
+
+        <!-- 聊天区域 -->
+        <section class="chat-section">
+            <div class="chat-header">
+                <h2>健康咨询对话</h2>
+                <p>描述您的症状或健康问题，AI医生会为您提供专业建议</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- 欢迎消息 -->
+                <div class="message ai">
+                    <div class="avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <strong>👋 您好！我是AI家庭医生</strong><br><br>
+                            💡 我可以为您提供：<br>
+                            • 💊 药品信息查询<br>
+                            • 🩺 症状初步分析<br>
+                            • 📋 健康建议咨询<br>
+                            • 🏥 就医指导建议<br><br>
+                            📝 请描述您的健康问题或症状...
+                        </div>
+                        <div class="message-time">刚刚</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="input-group">
+                    <textarea id="userInput" placeholder="请输入您的症状或健康问题...（例如：头痛、发烧、咳嗽等）" rows="3"></textarea>
+                    <button id="sendMessageBtn">发送</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn" data-question="我头痛应该吃什么药？">头痛用药</button>
+                    <button class="quick-btn" data-question="感冒了怎么办？">感冒症状</button>
+                    <button class="quick-btn" data-question="胃不舒服有哪些可能原因？">胃部不适</button>
+                    <button class="quick-btn" data-question="高血压患者日常注意事项">高血压</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="js/ai.js"></script>
+</body>
+</html>

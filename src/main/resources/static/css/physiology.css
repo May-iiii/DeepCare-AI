@@ -1,0 +1,591 @@
+/* 生理指标管理容器样式 */
+.physiological-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+}
+
+/* 生理指标搜索区域样式 */
+.physiological-search {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.physiological-search input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.physiological-search input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.physiological-search button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#searchPhysiologicalBtn {
+    background: #1a73e8;
+    color: white;
+}
+
+#searchPhysiologicalBtn:hover {
+    background: #0d62d9;
+    transform: translateY(-2px);
+}
+
+#addPhysiologicalBtn {
+    background: #1a73e8;
+    color: white;
+}
+
+#addPhysiologicalBtn:hover {
+    background: #0d62d9;
+    transform: translateY(-2px);
+}
+
+#showAllPhysiologicalBtn {
+    background: #1a73e8;
+    color: white;
+}
+
+#showAllPhysiologicalBtn:hover {
+    background: #0d62d9;
+    transform: translateY(-2px);
+}
+
+#generateReportBtn {
+    background: #9c27b0;
+    color: white;
+}
+
+#generateReportBtn:hover {
+    background: #7b1fa2;
+    transform: translateY(-2px);
+}
+
+/* 生理指标表格样式 */
+.physiological-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.physiological-table thead {
+    background: #f8f9fa;
+}
+
+.physiological-table th {
+    padding: 16px 7px;
+    text-align: center;
+    font-weight: 600;
+    color: #1a73e8;
+    border-bottom: 2px solid #e8f0fe;
+    font-size: 16px;
+}
+
+.physiological-table td {
+    text-align: center;
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.physiological-table tbody tr {
+    transition: background 0.2s;
+}
+
+.physiological-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* 指标状态样式 */
+.normal-value {
+    color: #4CAF50;
+    font-weight: 600;
+    background: #f1f8e9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #c5e1a5;
+}
+
+.warning-value {
+    color: #ff9800;
+    font-weight: 600;
+    /*background: #fff3e0;*/
+    padding: 4px 8px;
+    border-radius: 4px;
+    /*border: 1px solid #ffb74d;*/
+}
+
+.danger-value {
+    color: #f44336;
+    font-weight: 600;
+    /*background: #ffebee;*/
+    padding: 4px 8px;
+    border-radius: 4px;
+    /*border: 1px solid #ef9a9a;*/
+}
+
+/* 生理指标操作按钮 */
+.physiological-action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 生理指标查看按钮 */
+.view-physiological-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #1a73e8, #0d62d9);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.view-physiological-btn:hover {
+    background: linear-gradient(135deg, #0d62d9, #0b5cd5);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+}
+
+/* 生理指标编辑按钮 */
+.edit-physiological-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.edit-physiological-btn:hover {
+    background: linear-gradient(135deg, #45a049, #388e3c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* 生理指标删除按钮 */
+.delete-physiological-btn {
+    width: 55px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(255, 107, 107, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.delete-physiological-btn:hover {
+    background: linear-gradient(135deg, #ff5252, #d32f2f);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+/* 生理指标详情样式 */
+.physiological-detail {
+    display: grid;
+    gap: 15px;
+}
+
+.physiological-detail .detail-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #1a73e8;
+}
+
+.physiological-detail .detail-section h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.physiological-detail .detail-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.physiological-detail .detail-row:last-child {
+    border-bottom: none;
+}
+
+.physiological-detail .detail-row label {
+    font-weight: 600;
+    color: #333;
+    min-width: 140px;
+    margin-right: 15px;
+}
+
+.physiological-detail .detail-row span {
+    color: #666;
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* 生理指标确认删除对话框 */
+.delete-physiological-confirm-modal {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+
+.delete-physiological-confirm-content {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+.delete-physiological-confirm-header {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    text-align: center;
+}
+
+.delete-physiological-confirm-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.delete-physiological-confirm-body {
+    padding: 30px 20px;
+    text-align: center;
+    color: #555;
+}
+
+.delete-physiological-confirm-text {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.delete-physiological-name {
+    color: #ff6b6b;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.delete-physiological-confirm-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.confirm-physiological-cancel-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #6c757d;
+    background: transparent;
+    color: #6c757d;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.confirm-physiological-cancel-btn:hover {
+    background: #6c757d;
+    color: white;
+}
+
+.confirm-physiological-delete-btn {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.confirm-physiological-delete-btn:hover {
+    background: linear-gradient(135deg, #ff5252, #d32f2f);
+    transform: translateY(-1px);
+}
+
+/* 生理指标分页样式 */
+.physiological-pagination-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    gap: 15px;
+}
+
+.physiological-pagination-info {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.physiological-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.physiological-page-btn {
+    padding: 8px 16px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #007bff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    min-width: 60px;
+}
+
+.physiological-page-btn:hover:not(:disabled) {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.physiological-page-btn:disabled {
+    color: #007bff;
+    cursor: not-allowed;
+    background: #f8f9fa;
+}
+
+.physiological-page-numbers {
+    display: flex;
+    gap: 4px;
+}
+
+.physiological-page-number {
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #007bff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.physiological-page-number:hover {
+    background: #e9ecef;
+    border-color: #007bff;
+}
+
+.physiological-page-number.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.physiological-page-size-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 15px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+#physiologicalPageSize {
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+}
+
+/* 表单样式优化 */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 10px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    outline: none;
+}
+
+.form-group.full-width {
+    flex: 0 0 100%;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .physiological-wrap {
+        padding: 20px;
+    }
+
+    .physiological-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .physiological-search input {
+        min-width: 100%;
+    }
+
+    .physiological-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .physiological-pagination-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .physiological-pagination-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .physiological-wrap {
+        padding: 15px;
+    }
+
+    .physiological-table th,
+    .physiological-table td {
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .physiological-detail .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .physiological-detail .detail-row label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+
+    .physiological-action-buttons {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* 动画效果 */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 空状态样式 */
+.physiological-table tr td[colspan="13"] {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-style: italic;
+    background: #fafafa;
+}

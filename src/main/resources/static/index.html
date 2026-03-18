@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI家庭医生 - 医疗后台管理系统</title>
+    <style ></style>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div class="login-container">
+<!--    <div class="dna-decoration">o Cytosine</div>-->
+
+<!--    <div class="logo-section">-->
+<!--        <div class="logo">医</div>-->
+<!--    </div>-->
+
+    <div class="logo-section">
+        <img src="img/logo.png" alt="AI家庭医生Logo" class="logo-image">
+    </div>
+
+    <div class="medical-header">
+<!--        <div class="medical-title">MEDICAL</div>-->
+        <div class="medical-subtitle">AI家庭医生</div>
+        <div class="welcome-text">您好！欢迎登录医疗后台管理系统</div>
+    </div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label class="form-label" for="username">用户名</label>
+            <input type="text" id="username" class="form-input" placeholder="请输入用户名"    required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="password">密码</label>
+            <input type="password" id="password" class="form-input" placeholder="请输入密码" required>
+        </div>
+
+        <button type="submit" class="login-button">登录</button>
+
+        <button type="button" class="register-button" onclick="window.location.href='register.html'">注册</button>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 10px; color: #666; font-size: 14px;">正在登录中...</p>
+        </div>
+    </form>
+
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

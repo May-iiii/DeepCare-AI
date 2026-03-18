@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <title>主页</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/record.css">
+    <link rel="stylesheet" href="css/health.css">
+    <link rel="stylesheet" href="css/medicine.css">
+    <link rel="stylesheet" href="css/physiology.css">
+    <link rel="stylesheet" href="css/setting.css">
+    <link rel="stylesheet" href="css/ai_picture.css">
+    <link rel="stylesheet" href="css/prescription.css">
+    <script src="js/home.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href=" " class="logo">DeepCare智能医疗</a >
+    <div class="user-info"><a href="#">用户名1234</a ></div>
+</header>
+
+<div class="body-wrap">
+    <ul class="nav-links">
+        <!-- 关键：加 data-page 告诉 JS 要加载哪一页 -->
+        <li><a data-page="home">首页</a ></li>
+        <li><a data-page="record">问诊记录</a ></li>
+        <li><a data-page="health">健康档案</a ></li>
+        <li><a data-page="physiological">生理指标</a ></li>
+        <li><a data-page="pill">药品库</a ></li>
+        <li><a data-page="prescription">处方记录</a ></li>
+        <li><a data-page="setting">设置</a ></li>
+        <li><a data-page="ai">影像分析</a ></li>
+        <li><a href="ai.html">AI家庭医生</a ></li>
+    </ul>
+
+    <main class="main" id="mainPanel">
+        <!-- 默认先显示首页 -->
+        <h2>首页</h2>
+        <p>这里是首页内容。</p >
+    </main>
+
+    <!-- 1. 把“多段 HTML”藏在 template 里（也可 ajax 拉） -->
+    <template id="tmpl-home">
+        <h2>DeepCare 医疗大数据中心</h2>
+
+        <!-- 第一行：个人摘要 + 快捷入口 -->
+        <div class="home-row">
+            <div class="home-card">
+                <h3>个人信息</h3>
+                <ul id="userSummary">
+                    <li>姓名：加载中...</li>
+                    <li>性别：加载中...</li>
+                    <li>电话：加载中...</li>
+                    <li>注册日期：加载中...</li>
+                </ul>
+                <a class="btn-more" onclick="loadHealthList()">查看完整档案 →</a >
+            </div>
+
+            <div class="home-card">
+                <h3>快捷入口</h3>
+                <div class="quick-grid">
+                    <button onclick="PageNavigator.navigateTo('pill')">药品库</button>
+                    <button onclick="PageNavigator.navigateTo('health')">健康档案</button>
+                    <button onclick="location.href='ai.html'">AI 家庭医生</button>
+                    <button onclick="alert('更多功能开发中')">体检预约</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 医疗大数据概览 -->
+        <div class="home-card wide">
+            <h3>医疗大数据概览</h3>
+            <div class="data-grid" id="bigData">
+                <!-- 确保每个数据项都有正确的结构 -->
+                <div class="data-item">
+                    <span class="num">--</span>
+                    <span class="txt">总问诊量</span>
+                </div>
+                <div class="data-item">
+                    <span class="num">--</span>
+                    <span class="txt">药品品种</span>
+                </div>
+                <div class="data-item">
+                    <span class="num">--</span>
+                    <span class="txt">诊断准确率</span>
+                </div>
+                <div class="data-item">
+                    <span class="num">--</span>
+                    <span class="txt">平均响应</span>
+                </div>
+            </div>
+            <a class="btn-more" onclick="showDetailedStatistics()">查看详情 →</a>
+        </div>
+
+        <!-- 第三行：医疗新闻 -->
+        <div class="home-row">
+            <div class="home-card wide">
+                <h3>医疗新闻</h3>
+                <ul id="newsList" class="news-list">
+                    <li>
+                        <a href="https://m.baidu.com/bh/m/detail/ar_10313871659481288575"
+                           target="_blank">国家医保局：新一轮医保目录调整启动</a >
+                    </li>
+                    <li>
+                        <a href="https://m.baidu.com/bh/m/detail/ar_10313871659481288575"
+                           target="_blank">AI 辅助诊断系统在三甲医院落地</a >
+                    </li>
+                    <li>
+                        <a href="https://baijiahao.baidu.com/s?id=1845560855009442576&wfr=spider&for=pc"
+                           target="_blank">流感高发季，专家提醒尽早接种疫苗</a >
+                    </li>
+                    <li>
+                        <a href="https://www.xinhuanet.com/health/20251021/cf8247fdfdbf425f827831154e1ecf1c/c.html"
+                           target="_blank">中医药临床疗效评价三十年学术大会举行 发布多项重磅举措</a >
+                    </li>
+                    <li>
+                        <a href="https://www.xinhuanet.com/health/20250508/af01f5eeeed5428db56f8bbdde6d3216/c.html"
+                           target="_blank">国家药监局将5种牙膏检验方法纳入安全技术规范</a >
+                    </li>
+                </ul>
+                <a class="btn-more" href="https://www.xinhuanet.com/health/index.html">更多新闻 →</a >
+            </div>
+        </div>
+    </template>
+
+    <!--问诊记录-->
+    <template id="tmpl-record">
+        <h2>问诊记录</h2>
+
+        <div class="pill-wrap">
+            <div class="pill-search">
+                <input id="consultKey" placeholder="输入姓名搜索">
+                <button id="searchBtn">搜索</button>
+                <button id="addConsultBtn">添加</button>
+                <button id="showAllBtn">显示全部</button>
+            </div>
+
+            <table class="pill-table">
+                <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>姓名</th>
+                    <th>症状描述</th>
+                    <th>AI 诊断</th>
+                    <th>医生意见</th>
+                    <th>状态</th>
+                    <th width="100">操作</th>
+                </tr>
+                </thead>
+                <tbody id="consultTbody"></tbody>
+            </table>
+        </div>
+
+        <!-- 在表格后面添加分页控件 -->
+        <div class="pagination-container">
+            <div class="pagination-info">
+                显示第 <span id="startRecord">0</span> - <span id="endRecord">0</span> 条，共 <span id="totalRecords">0</span> 条记录
+            </div>
+            <div class="pagination-controls">
+                <button id="firstPage" class="page-btn">首页</button>
+                <button id="prevPage" class="page-btn">上一页</button>
+
+                <div class="page-numbers" id="pageNumbers">
+                    <!-- 页码按钮将通过JavaScript动态生成 -->
+                </div>
+
+                <button id="nextPage" class="page-btn">下一页</button>
+                <button id="lastPage" class="page-btn">末页</button>
+
+                <div class="page-size-selector">
+                    <span>每页显示：</span>
+                    <select id="pageSize">
+                        <option value="5">5条</option>
+                        <option value="10" selected>10条</option>
+                        <option value="20">20条</option>
+                        <option value="50">50条</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加问诊记录模态框 -->
+        <div id="addConsultationModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加问诊记录</h3>
+                    <span class="close" onclick="closeAddConsultationModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addConsultationForm">
+                        <!-- 添加用户ID字段 -->
+                        <div class="form-group">
+                            <label for="userId">用户ID</label>
+                            <input type="number" id="userId" name="user_id" required
+                                   placeholder="请输入用户ID" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientName">患者姓名</label>
+                            <input type="text" id="patientName" name="name" required
+                                   placeholder="请输入患者姓名">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptomDescription">症状描述</label>
+                            <textarea id="symptomDescription" name="symptom_description" rows="4" required
+                                      placeholder="请详细描述患者的症状..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aiDiagnosis">AI诊断</label>
+                            <textarea id="aiDiagnosis" name="ai_diagnosis" rows="3"
+                                      placeholder="AI分析结果..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doctorOpinion">医生意见</label>
+                            <textarea id="doctorOpinion" name="doctor_opinion" rows="3"
+                                      placeholder="医生诊断意见..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="consultationStatus">状态</label>
+                            <select id="consultationStatus" name="status" required>
+                                <option value="已复核">已复核</option>
+                                <option value="已复核">待复核</option>
+                                <option value="已复核">草稿</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAddConsultationModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitConsultationForm()" class="btn-submit">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编辑问诊记录模态框 -->
+        <div id="editConsultationModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑问诊记录</h3>
+                    <span class="close" onclick="closeEditConsultationModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editConsultationForm">
+                        <input type="hidden" id="editConsultationId">
+
+                        <div class="form-group">
+                            <label for="editPatientName">患者姓名</label>
+                            <input type="text" id="editPatientName" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editSymptomDescription">症状描述</label>
+                            <textarea id="editSymptomDescription" name="symptom_description" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAiDiagnosis">AI诊断</label>
+                            <textarea id="editAiDiagnosis" name="ai_diagnosis" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDoctorOpinion">医生意见</label>
+                            <textarea id="editDoctorOpinion" name="doctor_opinion" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editConsultationStatus">状态</label>
+                            <select id="editConsultationStatus" name="status" required>
+                                <option value="已复核">已复核</option>
+                                <option value="待复核">待复核</option>
+                                <option value="草稿">草稿</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeEditConsultationModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitEditConsultationForm()" class="btn-submit">保存修改</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除对话框 -->
+        <div id="deleteConfirmModal" class="delete-confirm-modal">
+            <div class="delete-confirm-content">
+                <div class="delete-confirm-header">
+                    <h3>确认删除</h3>
+                </div>
+                <div class="delete-confirm-body">
+                    <div class="delete-confirm-text">确定要删除问诊记录吗？</div>
+                    <div>患者：<span id="deletePatientName" class="delete-patient-name"></span></div>
+                    <div style="font-size: 14px; color: #999; margin-top: 8px;">此操作不可撤销</div>
+                </div>
+                <div class="delete-confirm-footer">
+                    <button class="confirm-cancel-btn" onclick="closeDeleteConfirm()">取消</button>
+                    <button class="confirm-delete-btn" id="confirmDeleteBtn">确认删除</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 药品库 -->
+    <template id="tmpl-pill">
+        <h2>药品库管理</h2>
+
+        <div class="pill-wrap">
+            <div class="pill-search">
+                <input id="medicineKey" placeholder="输入药品名称搜索">
+                <button id="searchMedicineBtn">搜索</button>
+                <button id="addMedicineBtn">添加药品</button>
+                <button id="showAllMedicineBtn">显示全部</button>
+            </div>
+
+            <table class="medicine-table">
+                <thead>
+                <tr>
+                    <th width="80">药品ID</th>
+                    <th>通用名称</th>
+                    <th>适应症</th>
+                    <th>禁忌症</th>
+                    <th>用法用量</th>
+                    <th>药物相互作用</th>
+                    <th width="100">操作</th>
+                </tr>
+                </thead>
+                <tbody id="medicine-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="pagination-container" id="medicine-pagination-container">
+            <div class="pagination-info">
+                显示第 <span id="medicine-start-record">0</span> - <span id="medicine-end-record">0</span> 条，共 <span id="medicine-total-records">0</span> 条记录
+            </div>
+            <div class="pagination-controls">
+                <button id="medicine-first-page" class="page-btn">首页</button>
+                <button id="medicine-prev-page" class="page-btn">上一页</button>
+
+                <div class="page-numbers" id="medicine-page-numbers">
+                    <!-- 页码按钮将通过JavaScript动态生成 -->
+                </div>
+
+                <button id="medicine-next-page" class="page-btn">下一页</button>
+                <button id="medicine-last-page" class="page-btn">末页</button>
+
+                <!-- 添加每页显示数量选择器 -->
+                <div class="page-size-selector">
+                    <span>每页显示：</span>
+                    <select id="medicinePageSize">
+                        <option value="5">5条</option>
+                        <option value="10" selected>10条</option>
+                        <option value="20">20条</option>
+                        <option value="50">50条</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加药品模态框 -->
+        <div id="addMedicineModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加药品</h3>
+                    <span class="close" onclick="closeAddMedicineModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addMedicineForm">
+                        <div class="form-group">
+                            <label for="medicineGenericName">通用名称 *</label>
+                            <input type="text" id="medicineGenericName" name="generic_name" required
+                                   placeholder="请输入药品通用名称">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineIndications">适应症</label>
+                            <textarea id="medicineIndications" name="indications" rows="3"
+                                      placeholder="请输入药品适应症..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineContraindications">禁忌症</label>
+                            <textarea id="medicineContraindications" name="contraindications" rows="3"
+                                      placeholder="请输入药品禁忌症..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineUsageDosage">用法用量</label>
+                            <textarea id="medicineUsageDosage" name="usage_dosage" rows="3"
+                                      placeholder="请输入药品用法用量..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineDrugInteractions">药物相互作用</label>
+                            <textarea id="medicineDrugInteractions" name="drug_interactions" rows="3"
+                                      placeholder="请输入药物相互作用说明..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAddMedicineModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitMedicineForm()" class="btn-submit">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编辑药品模态框 -->
+        <div id="editMedicineModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑药品信息</h3>
+                    <span class="close" onclick="closeEditMedicineModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editMedicineForm">
+                        <input type="hidden" id="editMedicineId">
+
+                        <div class="form-group">
+                            <label for="editMedicineGenericName">通用名称 *</label>
+                            <input type="text" id="editMedicineGenericName" name="generic_name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editMedicineIndications">适应症</label>
+                            <textarea id="editMedicineIndications" name="indications" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editMedicineContraindications">禁忌症</label>
+                            <textarea id="editMedicineContraindications" name="contraindications" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editMedicineUsageDosage">用法用量</label>
+                            <textarea id="editMedicineUsageDosage" name="usage_dosage" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editMedicineDrugInteractions">药物相互作用</label>
+                            <textarea id="editMedicineDrugInteractions" name="drug_interactions" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeEditMedicineModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitEditMedicineForm()" class="btn-submit">保存修改</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 药品详情模态框 -->
+        <div id="medicineDetailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>药品详细信息</h3>
+                    <span class="close" onclick="closeMedicineDetailModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="medicine-detail">
+                        <div class="detail-row">
+                            <label>药品ID：</label>
+                            <span id="detailMedicineId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>通用名称：</label>
+                            <span id="detailGenericName"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>适应症：</label>
+                            <span id="detailIndications"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>禁忌症：</label>
+                            <span id="detailContraindications"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>用法用量：</label>
+                            <span id="detailUsageDosage"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>药物相互作用：</label>
+                            <span id="detailDrugInteractions"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeMedicineDetailModal()" class="btn-cancel">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除药品对话框 -->
+        <div id="deleteMedicineConfirmModal" class="delete-confirm-modal">
+            <div class="delete-confirm-content">
+                <div class="delete-confirm-header">
+                    <h3>确认删除</h3>
+                </div>
+                <div class="delete-confirm-body">
+                    <div class="delete-confirm-text">确定要删除该药品吗？</div>
+                    <div>药品名称：<span id="deleteMedicineName" class="delete-medicine-name"></span></div>
+                    <div style="font-size: 14px; color: #999; margin-top: 8px;">此操作不可撤销</div>
+                </div>
+                <div class="delete-confirm-footer">
+                    <button class="confirm-cancel-btn" onclick="closeDeleteMedicineConfirm()">取消</button>
+                    <button class="confirm-delete-btn" id="confirmDeleteMedicineBtn">确认删除</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 健康档案 -->
+    <template id="tmpl-health">
+        <h2>健康档案管理</h2>
+
+        <div class="health-wrap">
+            <div class="health-search">
+                <input id="healthKey" placeholder="输入姓名或用户ID搜索">
+                <button id="searchHealthBtn">搜索</button>
+                <button id="addHealthBtn">添加档案</button>
+                <button id="showAllHealthBtn">显示全部</button>
+            </div>
+
+            <table class="health-table">
+                <thead>
+                <tr>
+                    <th width="60">记录ID</th>
+                    <th width="80">用户ID</th>
+                    <th width="100">姓名</th>
+                    <th width="100">出生日期</th>
+                    <th width="60">血型</th>
+                    <th width="150">慢性病</th>
+                    <th width="150">过敏史</th>
+                    <th width="150">遗传风险</th>
+                    <th width="100">操作</th>
+                </tr>
+                </thead>
+                <tbody id="healthTbody"></tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="health-pagination-container">
+            <div class="health-pagination-info">
+                显示第 <span id="healthStartRecord">0</span> - <span id="healthEndRecord">0</span> 条，共 <span id="healthTotalRecords">0</span> 条记录
+            </div>
+            <div class="health-pagination-controls">
+                <button id="healthFirstPage" class="health-page-btn">首页</button>
+                <button id="healthPrevPage" class="health-page-btn">上一页</button>
+
+                <div class="health-page-numbers" id="healthPageNumbers">
+                    <!-- 页码按钮将通过JavaScript动态生成 -->
+                </div>
+
+                <button id="healthNextPage" class="health-page-btn">下一页</button>
+                <button id="healthLastPage" class="health-page-btn">末页</button>
+
+                <div class="health-page-size-selector">
+                    <span>每页显示：</span>
+                    <select id="healthPageSize">
+                        <option value="5">5条</option>
+                        <option value="10" selected>10条</option>
+                        <option value="20">20条</option>
+                        <option value="50">50条</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加健康档案模态框 -->
+        <div id="addHealthModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加健康档案</h3>
+                    <span class="close" onclick="closeAddHealthModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addHealthForm">
+                        <div class="form-group">
+                            <label for="healthUserId">用户ID</label>
+                            <input type="number" id="healthUserId" name="user_id" required
+                                   placeholder="请输入用户ID" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthName">姓名</label>
+                            <input type="text" id="healthName" name="name" required
+                                   placeholder="请输入姓名">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthBirthDate">出生日期</label>
+                            <input type="date" id="healthBirthDate" name="birth_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthBloodType">血型</label>
+                            <select id="healthBloodType" name="blood_type">
+                                <option value="">请选择血型</option>
+                                <option value="A">A型</option>
+                                <option value="B">B型</option>
+                                <option value="O">O型</option>
+                                <option value="AB">AB型</option>
+                                <option value="未知">未知</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthChronicDisease">慢性病</label>
+                            <textarea id="healthChronicDisease" name="chronic_disease" rows="3"
+                                      placeholder="请输入慢性病信息，如：高血压、糖尿病等"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthAllergyHistory">过敏史</label>
+                            <textarea id="healthAllergyHistory" name="allergy_history" rows="3"
+                                      placeholder="请输入过敏史，如：青霉素过敏、花粉过敏等"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthGeneticRisk">遗传风险</label>
+                            <textarea id="healthGeneticRisk" name="genetic_risk" rows="3"
+                                      placeholder="请输入遗传风险，如：家族病史等"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAddHealthModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitHealthForm()" class="btn-submit">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编辑健康档案模态框 -->
+        <div id="editHealthModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑健康档案</h3>
+                    <span class="close" onclick="closeEditHealthModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editHealthForm">
+                        <input type="hidden" id="editHealthId" name="record_id">
+
+                        <div class="form-group">
+                            <label for="editHealthUserId">用户ID</label>
+                            <input type="number" id="editHealthUserId" name="user_id" required readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthName">姓名</label>
+                            <input type="text" id="editHealthName" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthBirthDate">出生日期</label>
+                            <input type="date" id="editHealthBirthDate" name="birth_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthBloodType">血型</label>
+                            <select id="editHealthBloodType" name="blood_type">
+                                <option value="">请选择血型</option>
+                                <option value="A">A型</option>
+                                <option value="B">B型</option>
+                                <option value="O">O型</option>
+                                <option value="AB">AB型</option>
+                                <option value="未知">未知</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthChronicDisease">慢性病</label>
+                            <textarea id="editHealthChronicDisease" name="chronic_disease" rows="3"
+                                      placeholder="请输入慢性病信息"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthAllergyHistory">过敏史</label>
+                            <textarea id="editHealthAllergyHistory" name="allergy_history" rows="3"
+                                      placeholder="请输入过敏史"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editHealthGeneticRisk">遗传风险</label>
+                            <textarea id="editHealthGeneticRisk" name="genetic_risk" rows="3"
+                                      placeholder="请输入遗传风险"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeEditHealthModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitEditHealthForm()" class="btn-submit">保存修改</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 健康档案详情模态框 -->
+        <div id="healthDetailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>健康档案详情</h3>
+                    <span class="close" onclick="closeHealthDetailModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="health-detail">
+                        <div class="detail-row">
+                            <label>记录ID：</label>
+                            <span id="detailRecordId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>用户ID：</label>
+                            <span id="detailUserId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>姓名：</label>
+                            <span id="detailName"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>出生日期：</label>
+                            <span id="detailBirthDate"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>血型：</label>
+                            <span id="detailBloodType"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>慢性病：</label>
+                            <span id="detailChronicDisease"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>过敏史：</label>
+                            <span id="detailAllergyHistory"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>遗传风险：</label>
+                            <span id="detailGeneticRisk"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeHealthDetailModal()" class="btn-cancel">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除健康档案对话框 -->
+        <div id="deleteHealthConfirmModal" class="delete-confirm-modal">
+            <div class="delete-confirm-content">
+                <div class="delete-confirm-header">
+                    <h3>确认删除</h3>
+                </div>
+                <div class="delete-confirm-body">
+                    <div class="delete-confirm-text">确定要删除该健康档案吗？</div>
+                    <div>姓名：<span id="deleteHealthName" class="delete-health-name"></span></div>
+                    <div>用户ID：<span id="deleteHealthUserId"></span></div>
+                    <div style="font-size: 14px; color: #999; margin-top: 8px;">此操作不可撤销</div>
+                </div>
+                <div class="delete-confirm-footer">
+                    <button class="confirm-cancel-btn" onclick="closeDeleteHealthConfirm()">取消</button>
+                    <button class="confirm-delete-btn" id="confirmDeleteHealthBtn">确认删除</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 生理指标管理 -->
+    <template id="tmpl-physiological">
+        <h2>生理指标管理</h2>
+
+        <div class="physiological-wrap">
+            <div class="physiological-search">
+                <input id="physiologicalKey" placeholder="输入姓名或用户ID搜索">
+                <button id="searchPhysiologicalBtn">搜索</button>
+                <button id="addPhysiologicalBtn">添加记录</button>
+                <button id="showAllPhysiologicalBtn">显示全部</button>
+<!--                <button id="generateReportBtn">生成报告</button>-->
+            </div>
+
+            <table class="physiological-table">
+                <thead>
+                <tr>
+                    <th width="60">记录ID</th>
+                    <th width="80">用户ID</th>
+                    <th width="100">姓名</th>
+                    <th width="120">测量时间</th>
+                    <th width="80">身高(cm)</th>
+                    <th width="80">体重(kg)</th>
+                    <th width="80">BMI</th>
+                    <th width="100">血压(mmHg)</th>
+                    <th width="80">心率</th>
+                    <th width="100">血糖(mmol/L)</th>
+                    <th width="100">体温(℃)</th>
+                    <th width="100">血氧饱和度(%)</th>
+                    <th width="100">操作</th>
+                </tr>
+                </thead>
+                <tbody id="physiologicalTbody"></tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="physiological-pagination-container">
+            <div class="physiological-pagination-info">
+                显示第 <span id="physiologicalStartRecord">0</span> - <span id="physiologicalEndRecord">0</span> 条，共 <span id="physiologicalTotalRecords">0</span> 条记录
+            </div>
+            <div class="physiological-pagination-controls">
+                <button id="physiologicalFirstPage" class="physiological-page-btn">首页</button>
+                <button id="physiologicalPrevPage" class="physiological-page-btn">上一页</button>
+
+                <div class="physiological-page-numbers" id="physiologicalPageNumbers">
+                    <!-- 页码按钮将通过JavaScript动态生成 -->
+                </div>
+
+                <button id="physiologicalNextPage" class="physiological-page-btn">下一页</button>
+                <button id="physiologicalLastPage" class="physiological-page-btn">末页</button>
+
+                <div class="physiological-page-size-selector">
+                    <span>每页显示：</span>
+                    <select id="physiologicalPageSize">
+                        <option value="5">5条</option>
+                        <option value="10" selected>10条</option>
+                        <option value="20">20条</option>
+                        <option value="50">50条</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加生理指标记录模态框 -->
+        <div id="addPhysiologicalModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加生理指标记录</h3>
+                    <span class="close" onclick="closeAddPhysiologicalModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addPhysiologicalForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalUserId">用户ID</label>
+                                <input type="number" id="physiologicalUserId" name="user_id" required
+                                       placeholder="请输入用户ID" min="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="physiologicalName">姓名</label>
+                                <input type="text" id="physiologicalName" name="name" required
+                                       placeholder="请输入姓名">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalMeasureTime">测量时间</label>
+                                <input type="datetime-local" id="physiologicalMeasureTime" name="measure_time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalHeight">身高 (cm)</label>
+                                <input type="number" id="physiologicalHeight" name="height" step="0.1" min="0" max="250"
+                                       placeholder="例如：175.5">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="physiologicalWeight">体重 (kg)</label>
+                                <input type="number" id="physiologicalWeight" name="weight" step="0.1" min="0" max="300"
+                                       placeholder="例如：65.2">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalSystolic">收缩压 (mmHg)</label>
+                                <input type="number" id="physiologicalSystolic" name="systolic_pressure" min="0" max="300"
+                                       placeholder="高压">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="physiologicalDiastolic">舒张压 (mmHg)</label>
+                                <input type="number" id="physiologicalDiastolic" name="diastolic_pressure" min="0" max="200"
+                                       placeholder="低压">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalHeartRate">心率 (次/分钟)</label>
+                                <input type="number" id="physiologicalHeartRate" name="heart_rate" min="0" max="200"
+                                       placeholder="例如：75">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="physiologicalBloodSugar">血糖 (mmol/L)</label>
+                                <input type="number" id="physiologicalBloodSugar" name="blood_sugar" step="0.1" min="0" max="50"
+                                       placeholder="例如：5.6">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="physiologicalTemperature">体温 (℃)</label>
+                                <input type="number" id="physiologicalTemperature" name="temperature" step="0.1" min="30" max="45"
+                                       placeholder="例如：36.5">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="physiologicalOxygenSaturation">血氧饱和度 (%)</label>
+                                <input type="number" id="physiologicalOxygenSaturation" name="oxygen_saturation" min="0" max="100"
+                                       placeholder="例如：98">
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAddPhysiologicalModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitPhysiologicalForm()" class="btn-submit">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编辑生理指标记录模态框 -->
+        <div id="editPhysiologicalModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑生理指标记录</h3>
+                    <span class="close" onclick="closeEditPhysiologicalModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editPhysiologicalForm">
+                        <input type="hidden" id="editPhysiologicalId" name="record_id">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalUserId">用户ID</label>
+                                <input type="number" id="editPhysiologicalUserId" name="user_id" required readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhysiologicalName">姓名</label>
+                                <input type="text" id="editPhysiologicalName" name="name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalMeasureTime">测量时间</label>
+                                <input type="datetime-local" id="editPhysiologicalMeasureTime" name="measure_time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalHeight">身高 (cm)</label>
+                                <input type="number" id="editPhysiologicalHeight" name="height" step="0.1" min="0" max="250">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhysiologicalWeight">体重 (kg)</label>
+                                <input type="number" id="editPhysiologicalWeight" name="weight" step="0.1" min="0" max="300">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalSystolic">收缩压 (mmHg)</label>
+                                <input type="number" id="editPhysiologicalSystolic" name="systolic_pressure" min="0" max="300">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhysiologicalDiastolic">舒张压 (mmHg)</label>
+                                <input type="number" id="editPhysiologicalDiastolic" name="diastolic_pressure" min="0" max="200">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalHeartRate">心率 (次/分钟)</label>
+                                <input type="number" id="editPhysiologicalHeartRate" name="heart_rate" min="0" max="200">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhysiologicalBloodSugar">血糖 (mmol/L)</label>
+                                <input type="number" id="editPhysiologicalBloodSugar" name="blood_sugar" step="0.1" min="0" max="50">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhysiologicalTemperature">体温 (℃)</label>
+                                <input type="number" id="editPhysiologicalTemperature" name="temperature" step="0.1" min="30" max="45">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhysiologicalOxygenSaturation">血氧饱和度 (%)</label>
+                                <input type="number" id="editPhysiologicalOxygenSaturation" name="oxygen_saturation" min="0" max="100">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeEditPhysiologicalModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitEditPhysiologicalForm()" class="btn-submit">保存修改</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 生理指标详情模态框 -->
+        <div id="physiologicalDetailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>生理指标详情</h3>
+                    <span class="close" onclick="closePhysiologicalDetailModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="physiological-detail">
+                        <div class="detail-row">
+                            <label>记录ID：</label>
+                            <span id="detailPhysiologicalId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>用户ID：</label>
+                            <span id="detailPhysiologicalUserId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>姓名：</label>
+                            <span id="detailPhysiologicalName"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>测量时间：</label>
+                            <span id="detailPhysiologicalMeasureTime"></span>
+                        </div>
+                        <div class="detail-section">
+                            <h4>基本指标</h4>
+                            <div class="detail-row">
+                                <label>身高：</label>
+                                <span id="detailPhysiologicalHeight"></span> cm
+                            </div>
+                            <div class="detail-row">
+                                <label>体重：</label>
+                                <span id="detailPhysiologicalWeight"></span> kg
+                            </div>
+                            <div class="detail-row">
+                                <label>BMI：</label>
+                                <span id="detailPhysiologicalBMI"></span>
+                            </div>
+                        </div>
+                        <div class="detail-section">
+                            <h4>生命体征</h4>
+                            <div class="detail-row">
+                                <label>血压：</label>
+                                <span id="detailPhysiologicalBloodPressure"></span> mmHg
+                            </div>
+                            <div class="detail-row">
+                                <label>心率：</label>
+                                <span id="detailPhysiologicalHeartRate"></span> 次/分钟
+                            </div>
+                            <div class="detail-row">
+                                <label>体温：</label>
+                                <span id="detailPhysiologicalTemperature"></span> ℃
+                            </div>
+                        </div>
+                        <div class="detail-section">
+                            <h4>生化指标</h4>
+                            <div class="detail-row">
+                                <label>血糖：</label>
+                                <span id="detailPhysiologicalBloodSugar"></span> mmol/L
+                            </div>
+                            <div class="detail-row">
+                                <label>血氧饱和度：</label>
+                                <span id="detailPhysiologicalOxygenSaturation"></span> %
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closePhysiologicalDetailModal()" class="btn-cancel">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除生理指标记录对话框 -->
+        <div id="deletePhysiologicalConfirmModal" class="delete-confirm-modal">
+            <div class="delete-confirm-content">
+                <div class="delete-confirm-header">
+                    <h3>确认删除</h3>
+                </div>
+                <div class="delete-confirm-body">
+                    <div class="delete-confirm-text">确定要删除该生理指标记录吗？</div>
+                    <div>姓名：<span id="deletePhysiologicalName" class="delete-physiological-name"></span></div>
+                    <div>用户ID：<span id="deletePhysiologicalUserId"></span></div>
+                    <div>测量时间：<span id="deletePhysiologicalMeasureTime"></span></div>
+                    <div style="font-size: 14px; color: #999; margin-top: 8px;">此操作不可撤销</div>
+                </div>
+                <div class="delete-confirm-footer">
+                    <button class="confirm-cancel-btn" onclick="closeDeletePhysiologicalConfirm()">取消</button>
+                    <button class="confirm-delete-btn" id="confirmDeletePhysiologicalBtn">确认删除</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 生理指标报告模态框 -->
+        <div id="physiologicalReportModal" class="modal" style="display: none;">
+            <div class="modal-content large-modal">
+                <div class="modal-header">
+                    <h3>生理指标分析报告</h3>
+                    <span class="close" onclick="closePhysiologicalReportModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="physiologicalReportContent">
+                        <!-- 报告内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="printPhysiologicalReport()" class="btn-print">打印报告</button>
+                    <button type="button" onclick="closePhysiologicalReportModal()" class="btn-cancel">关闭</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 处方记录管理 -->
+    <template id="tmpl-prescription">
+        <h2>处方记录管理</h2>
+
+        <div class="prescription-wrap">
+            <div class="prescription-search">
+                <input id="prescriptionKey" placeholder="输入姓名、处方ID或问诊ID搜索">
+                <button id="searchPrescriptionBtn">搜索</button>
+                <button id="addPrescriptionBtn">开具处方</button>
+                <button id="showAllPrescriptionBtn">显示全部</button>
+            </div>
+
+            <table class="prescription-table">
+                <thead>
+                <tr>
+                    <th width="80">处方ID</th>
+                    <th width="100">问诊ID</th>
+                    <th width="100">患者姓名</th>
+                    <th width="100">药品ID</th>
+                    <th width="150">用法用量</th>
+                    <th width="80">用药天数</th>
+                    <th width="200">备注说明</th>
+                    <th width="120">开具时间</th>
+                    <th width="120">操作</th>
+                </tr>
+                </thead>
+                <tbody id="prescriptionTbody"></tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="prescription-pagination-container">
+            <div class="prescription-pagination-info">
+                显示第 <span id="prescriptionStartRecord">0</span> - <span id="prescriptionEndRecord">0</span> 条，共 <span id="prescriptionTotalRecords">0</span> 条记录
+            </div>
+            <div class="prescription-pagination-controls">
+                <button id="prescriptionFirstPage" class="prescription-page-btn">首页</button>
+                <button id="prescriptionPrevPage" class="prescription-page-btn">上一页</button>
+
+                <div class="prescription-page-numbers" id="prescriptionPageNumbers">
+                    <!-- 页码按钮将通过JavaScript动态生成 -->
+                </div>
+
+                <button id="prescriptionNextPage" class="prescription-page-btn">下一页</button>
+                <button id="prescriptionLastPage" class="prescription-page-btn">末页</button>
+
+                <div class="prescription-page-size-selector">
+                    <span>每页显示：</span>
+                    <select id="prescriptionPageSize">
+                        <option value="5">5条</option>
+                        <option value="10" selected>10条</option>
+                        <option value="20">20条</option>
+                        <option value="50">50条</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 开具处方模态框 -->
+        <div id="addPrescriptionModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>开具处方</h3>
+                    <span class="close" onclick="closeAddPrescriptionModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addPrescriptionForm">
+                        <div class="form-group">
+                            <label for="prescriptionConsultationId">问诊ID</label>
+                            <input type="number" id="prescriptionConsultationId" name="consultation_id" required
+                                   placeholder="请输入问诊记录ID" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prescriptionName">患者姓名</label>
+                            <input type="text" id="prescriptionName" name="name" required
+                                   placeholder="请输入患者姓名" maxlength="10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prescriptionMedicineId">药品ID</label>
+                            <input type="number" id="prescriptionMedicineId" name="medicine_id" required
+                                   placeholder="请输入药品ID" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prescriptionDosage">用法用量</label>
+                            <textarea id="prescriptionDosage" name="dosage" rows="3" required
+                                      placeholder="请输入详细用法用量，如：一次2粒，一日3次，饭后服用"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prescriptionDaySupply">用药天数</label>
+                            <input type="number" id="prescriptionDaySupply" name="day_supply" required
+                                   placeholder="请输入用药天数" min="1" max="365">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prescriptionNotes">备注说明</label>
+                            <textarea id="prescriptionNotes" name="notes" rows="3"
+                                      placeholder="请输入处方备注，如：注意事项、禁忌等"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAddPrescriptionModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitPrescriptionForm()" class="btn-submit">开具处方</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编辑处方模态框 -->
+        <div id="editPrescriptionModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑处方</h3>
+                    <span class="close" onclick="closeEditPrescriptionModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editPrescriptionForm">
+                        <input type="hidden" id="editPrescriptionId" name="prescription_id">
+
+                        <div class="form-group">
+                            <label for="editPrescriptionConsultationId">问诊ID</label>
+                            <input type="number" id="editPrescriptionConsultationId" name="consultation_id" required readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPrescriptionName">患者姓名</label>
+                            <input type="text" id="editPrescriptionName" name="name" required maxlength="10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPrescriptionMedicineId">药品ID</label>
+                            <input type="number" id="editPrescriptionMedicineId" name="medicine_id" required min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPrescriptionDosage">用法用量</label>
+                            <textarea id="editPrescriptionDosage" name="dosage" rows="3" required
+                                      placeholder="请输入详细用法用量"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPrescriptionDaySupply">用药天数</label>
+                            <input type="number" id="editPrescriptionDaySupply" name="day_supply" required min="1" max="365">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPrescriptionNotes">备注说明</label>
+                            <textarea id="editPrescriptionNotes" name="notes" rows="3"
+                                      placeholder="请输入处方备注"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeEditPrescriptionModal()" class="btn-cancel">取消</button>
+                    <button type="button" onclick="submitEditPrescriptionForm()" class="btn-submit">保存修改</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 处方详情模态框 -->
+        <div id="prescriptionDetailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>处方详情</h3>
+                    <span class="close" onclick="closePrescriptionDetailModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="prescription-detail">
+                        <div class="detail-row">
+                            <label>处方ID：</label>
+                            <span id="detailPrescriptionId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>问诊ID：</label>
+                            <span id="detailConsultationId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>患者姓名：</label>
+                            <span id="patientName"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>药品ID：</label>
+                            <span id="medicineDetailId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>用法用量：</label>
+                            <span id="detailDosage"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>用药天数：</label>
+                            <span id="detailDaySupply"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>备注说明：</label>
+                            <span id="detailNotes"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>开具时间：</label>
+                            <span id="detailCreationTime"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closePrescriptionDetailModal()" class="btn-cancel">关闭</button>
+                    <button type="button" onclick="printPrescription()" class="btn-primary">打印处方</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 确认删除处方对话框 -->
+        <div id="deletePrescriptionConfirmModal" class="delete-confirm-modal">
+            <div class="delete-confirm-content">
+                <div class="delete-confirm-header">
+                    <h3>确认删除</h3>
+                </div>
+                <div class="delete-confirm-body">
+                    <div class="delete-confirm-text">确定要删除该处方记录吗？</div>
+                    <div>患者姓名：<span id="deletePrescriptionName" class="delete-prescription-name"></span></div>
+                    <div>处方ID：<span id="deletePrescriptionId"></span></div>
+                    <div style="font-size: 14px; color: #999; margin-top: 8px;">此操作不可撤销</div>
+                </div>
+                <div class="delete-confirm-footer">
+                    <button class="confirm-cancel-btn" onclick="closeDeletePrescriptionConfirm()">取消</button>
+                    <button class="confirm-delete-btn" id="confirmDeletePrescriptionBtn">确认删除</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 设置 -->
+    <template id="tmpl-setting">
+        <h2>系统设置</h2>
+
+        <!-- 账号与安全 -->
+        <div class="setting-wrap">
+            <div class="setting-card">
+                <h3>账号与安全</h3>
+                <ul class="setting-list">
+                    <li>
+                        <span>修改密码</span>
+                        <button class="setting-btn-small" onclick="alert('跳转到修改密码')">修改</button>
+                    </li>
+                    <li>
+                        <span>绑定手机</span>
+                        <button class="setting-btn-small" onclick="alert('跳转到绑定手机')">绑定</button>
+                    </li>
+                    <li>
+                        <span>实名认证</span>
+                        <span class="setting-badge">已认证</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 通知与隐私 -->
+        <div class="setting-wrap">
+            <div class="setting-card">
+                <h3>通知与隐私</h3>
+                <ul class="setting-list">
+                    <li>
+                        <span>消息推送</span>
+                        <label class="setting-switch">
+                            <input type="checkbox" checked>
+                            <span class="setting-slider"></span>
+                        </label>
+                    </li>
+                    <li>
+                        <span>短信提醒</span>
+                        <label class="setting-switch">
+                            <input type="checkbox">
+                            <span class="setting-slider"></span>
+                        </label>
+                    </li>
+                    <li>
+                        <span>隐私政策</span>
+                        <button class="setting-btn-small" onclick="window.open('/privacy.html')">查看</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 外观与体验 -->
+        <div class="setting-wrap">
+            <div class="setting-card">
+                <h3>外观与体验</h3>
+                <ul class="setting-list">
+                    <li>
+                        <span>深色模式</span>
+                        <label class="setting-switch">
+                            <input type="checkbox" id="darkMode" onchange="toggleDark(this)">
+                            <span class="setting-slider"></span>
+                        </label>
+                    </li>
+                    <li>
+                        <span>字体大小</span>
+                        <select class="setting-select-small" onchange="changeFontSize(this)">
+                            <option value="small">小</option>
+                            <option value="medium" selected>中</option>
+                            <option value="large">大</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 关于与帮助 -->
+        <div class="setting-wrap">
+            <div class="setting-card">
+                <h3>关于与帮助</h3>
+                <ul class="setting-list">
+                    <li>
+                        <span>当前版本</span>
+                        <span class="setting-text-gray">v1.0.0</span>
+                    </li>
+                    <li>
+                        <span>检查更新</span>
+                        <button class="setting-btn-small" onclick="alert('已是最新版本')">检查</button>
+                    </li>
+                    <li>
+                        <span>用户手册</span>
+                        <button class="setting-btn-small" onclick="window.open('/manual.pdf')">下载</button>
+                    </li>
+                    <li>
+                        <span>意见反馈</span>
+                        <button class="setting-btn-small" onclick="alert('跳转到反馈表单')">反馈</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 退出登录 -->
+        <div class="setting-wrap">
+            <button class="setting-btn-danger" onclick="logout()">退出登录</button>
+        </div>
+    </template>
+
+    <!-- ===== AI影像智能分析 ===== -->
+    <div id="aiContainer"></div>
+    <template id="tmpl-ai">
+        <h2>AI 影像智能分析</h2>
+
+        <!-- 上传区域 -->
+        <div class="pill-wrap">
+            <div class="home-card">
+                <h3>1. 上传影像</h3>
+                <div class="upload-area" id="ai-uploadArea">
+                    <svg width="48" height="48" viewBox="0 0 24 24">
+                        <path fill="#0040b8" d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2v-2h2v2H5zm10-2v-2h2v2h-2z"/>
+                    </svg>
+                    <p>拖拽或点击选择图片</p>
+                    <input type="file" id="ai-imageFile" accept="image/*" hidden>
+                </div>
+                <div class="progress-bar" id="ai-progressBar" style="display:none;">
+                    <div class="progress" id="ai-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模型选择 -->
+        <div class="pill-wrap">
+            <div class="home-card">
+                <h3>2. 选择分析模型</h3>
+                <select id="ai-modelSelect" class="select-line">
+                    <option value="chest">胸部 X 光病变检测</option>
+                    <option value="ct">CT 肺结节筛查</option>
+                    <option value="mri">MRI 脑肿瘤分割</option>
+                    <option value="fundus">眼底糖网分级</option>
+                </select>
+                <button class="btn-primary" onclick="aiStartAnalysis()">开始识别</button>
+            </div>
+        </div>
+
+        <!-- 结果区域 -->
+        <div class="pill-wrap" id="ai-resultWrap" style="display:none;">
+            <div class="home-card wide">
+                <h3>3. 识别结果</h3>
+                <div class="result-grid">
+                    <div class="result-img">
+                        <img id="ai-resultImg" src="" alt="标注图">
+                        <span class="tag" id="ai-confidenceTag">95%</span>
+                    </div>
+                    <div class="result-text">
+                        <ul id="ai-resultList">
+                            <li>病变类型：<span class="highlight">肺结节</span></li>
+                            <li>风险等级：<span class="level-middle">中等</span></li>
+                            <li>位置描述：右肺上叶后段 6 mm 磨玻璃结节</li>
+                            <li>建议：3 个月后低剂量 CT 复查</li>
+                        </ul>
+                        <button class="btn-small" onclick="aiExportReport()">导出报告</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+
+</div>
+
+<!--首页、、其他页初始化函数-->
+<script>
+    /* ===== 页面启动，该函数会自动执行，首次加载自动显示首页 ===== */
+    (function () {
+        // 默认让 mainPanel 显示首页模板
+        const homeTpl = document.getElementById('tmpl-home');
+        if (homeTpl) {
+            document.getElementById('mainPanel').innerHTML = homeTpl.innerHTML;
+            document.getElementById('mainPanel').className = 'main fade';
+            // 如果有首页数据接口，这里一起调
+            loadHomeData();   // 就是前面写的拉大数据/新闻/个人信息函数
+            loadHomeStatistics();     // 加载统计数据
+        }
+    })();
+
+    async function loadHomeData() {
+        // 页面一加载就拿到用户名
+        const loginUser = localStorage.getItem('loginUser');
+        console.log('获取用户名:'+loginUser)
+
+        // 把用户名填到右上角
+        document.querySelector('.user-info a').textContent =loginUser;
+
+        try {
+            const res = await fetch('http://localhost:8080/getUserName/'+loginUser);
+            if (!res.ok) throw new Error('未登录');
+            const user = await res.json();
+
+            if (!user.username == null) {
+                alert('请先登录！');
+                window.location.replace('index.html');
+                return;
+            }
+
+            // 直接渲染 UserAccount 里的字段
+            document.getElementById('userSummary').innerHTML = `
+              <li>姓名：${user.name || '未知'}</li>
+              <li>性别：${user.sex || '未知'}</li>
+              <li>电话：${user.phone || '未绑定'}</li>
+              <li>注册日期：${user.registrationTime}</li>`;
+        } catch (e) {
+            console.error(e);
+            document.getElementById('userSummary').innerHTML = `<li>加载失败</li>`;
+        }
+    }
+
+    //点击左边的按钮事件监听器
+    // document.querySelectorAll('.nav-links a').forEach(a => {
+    //     a.addEventListener('click', e => {
+    //         const page = e.target.dataset.page;
+    //
+    //         if (page === 'home') {
+    //             loadHomeData();
+    //             loadHomeStatistics();
+    //             console.log('首页')
+    //         }
+    //
+    //         if (page === 'record'){
+    //             console.log('问诊记录');
+    //             // 在切换到问诊记录页面时初始化
+    //             setTimeout(() => {
+    //                 initializeConsultationPage();
+    //             }, 100); // 延迟100ms确保template内容已渲染
+    //         }
+    //         if (page === 'health'){
+    //             console.log('健康档案')
+    //             // 在切换到问诊记录页面时初始化
+    //             setTimeout(() => {
+    //                 initializeHealthPage();
+    //             }, 100); // 延迟100ms确保template内容已渲染
+    //         }
+    //         if (page === 'physiological'){
+    //             console.log('生理指标')
+    //             // 在切换到问诊记录页面时初始化
+    //             setTimeout(() => {
+    //                 initializePhysiologicalPage();
+    //             }, 100); // 延迟100ms确保template内容已渲染
+    //         }
+    //         if (page === 'pill') {
+    //             console.log('药品库');
+    //             setTimeout(() => {
+    //                 initializeMedicinePage();
+    //             }, 100);
+    //         }
+    //         if (page === 'prescription'){
+    //             console.log('处方记录')
+    //             setTimeout(()=>{
+    //                 initializePrescriptionPage();
+    //             },100)
+    //         }
+    //         if (page === 'setting'){
+    //             console.log('设置')
+    //         }
+    //         if (page === 'ai'){
+    //             console.log('ai影像分析')
+    //             // 使用mainPanel而不是aiContainer
+    //             setTimeout(()=> {
+    //                 initializeAIPageForMainPanel();  // 修改初始化函数
+    //             },100)
+    //         } else {
+    //             // 其他页面保持原有逻辑
+    //             const tpl = document.getElementById('tmpl-' + page);
+    //             if (tpl) {
+    //                 document.getElementById('mainPanel').innerHTML = tpl.innerHTML;
+    //                 document.getElementById('mainPanel').className = 'main fade';
+    //             }
+    //         }
+    //
+    //         /* 2. 其余静态模板直接渲染 */
+    //         // const tpl = document.getElementById('tmpl-' + page);
+    //         // if (tpl) {
+    //         //     document.getElementById('mainPanel').innerHTML = tpl.innerHTML;
+    //         //     document.getElementById('mainPanel').className = 'main fade';
+    //         // }
+    //     });
+    // });
+
+    class PageNavigator {
+        static navigateTo(page) {
+            // 1. 加载模板内容
+            const tpl = document.getElementById('tmpl-' + page);
+            if (tpl) {
+                document.getElementById('mainPanel').innerHTML = tpl.innerHTML;
+                document.getElementById('mainPanel').className = 'main fade';
+            }
+
+            // 2. 更新活跃的导航项样式
+            this.updateActiveNav(page);
+
+            // 3. 初始化页面特定功能
+            setTimeout(() => {
+                this.initializePage(page);
+            }, 100);
+        }
+
+        static updateActiveNav(activePage) {
+            // 移除所有活跃状态
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // 添加当前页面的活跃状态
+            const activeLink = document.querySelector(`.nav-links a[data-page="${activePage}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        static initializePage(page) {
+            switch (page) {
+                case 'home':
+                    loadHomeData();
+                    loadHomeStatistics();
+                    break;
+                case 'record':
+                    initializeConsultationPage();
+                    break;
+                case 'health':
+                    initializeHealthPage();
+                    break;
+                case 'physiological':
+                    initializePhysiologicalPage();
+                    break;
+                case 'pill':
+                    initializeMedicinePage();
+                    break;
+                case 'prescription':
+                    initializePrescriptionPage();
+                    break;
+                case 'ai':
+                    initializeAIPageForMainPanel();
+                    break;
+                default:
+                    console.log('页面无需特殊初始化:', page);
+            }
+        }
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', e => {
+            const page = e.target.dataset.page;
+            PageNavigator.navigateTo(page);
+        });
+    });
+
+    // 快捷入口
+
+
+</script>
+
+<script src="js/consultation.js"></script>
+<script src="js/health.js"></script>
+<script src="js/medicine.js"></script>
+<script src="js/physiology.js"></script>
+<script src="js/setting.js"></script>
+<script src="js/ai_picture.js"></script>
+<script src="js/prescription.js"></script>
+
+</body>
+</html>

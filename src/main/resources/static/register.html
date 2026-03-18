@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI家庭医生 - 注册</title>
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+<!-- 背景线条 -->
+<div class="line line-1"></div>
+<div class="line line-2"></div>
+
+<div class="register-container">
+    <div class="dna-decoration">o Cytosine</div>
+
+    <div class="logo-section">
+        <img src="img/logo.png" alt="AI家庭医生Logo" class="logo-image">
+    </div>
+
+    <div class="medical-header">
+        <div class="medical-subtitle">AI家庭医生</div>
+        <div class="welcome-text">欢迎注册，请填写完整信息</div>
+    </div>
+
+    <form id="registerForm">
+        <div class="form-group">
+            <label class="form-label" for="username">账号（用户名）</label>
+            <input type="text" name="account" id="username" class="form-input" placeholder="请输入账号" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="password">密码</label>
+            <input type="password" name="pwd" id="password" class="form-input" placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="realname">真实姓名</label>
+            <input type="text" name="realName" id="realname" class="form-input" placeholder="请输入真实姓名" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">性别</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="sex" value="男" checked> 男
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="sex" value="女"> 女
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="phone">手机号</label>
+            <input type="tel" name="phone" id="phone" class="form-input" placeholder="请输入手机号" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">角色</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="role" value="管理员"> 管理员
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="role" value="医生"> 医生
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="role" value="普通用户" checked> 普通用户
+                </label>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="register-button">立即注册</button>
+            <button type="button" class="back-button" id="backButton">返回登录</button>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 10px; color: #666; font-size: 14px;">正在注册中...</p>
+        </div>
+    </form>
+</div>
+<script src="js/register.js"></script>
+</body>
+</html>
